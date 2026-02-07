@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - revoU</title>
+
+    <link rel="stylesheet" href="css\style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head> 
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-stone-950">
+
+<div class="border border-stone-600 w-full max-w-3xl bg-slate-700/90 rounded-4xl shadow-2xl shadow-indigo-700/30 p-10">
+    <header>
+        <h1 class="font-mono text-center text-4xl font-bold text-gray-400 py-4 pb-4 ">Todo List</h1>
+    </header>
+    <main>
+        <section>
+            <form class="flex justify-between items-center gap-1" id="todo-form">
+                <input class="flex-1 w-full border border-indigo-500 rounded-md bg-slate-900 text-white p-2" id="todo-input" placeholder="Add a todo..." required>
+                <input class="w-44 border border-indigo-500 rounded-md bg-slate-900 text-white p-2" type="date" id="todo-date" placeholder="Select date" required>
+                <button class="border-hidden rounded-md px-4 py-2 bg-indigo-600 justify-center flex-shrink-0 hover:bg-indigo-900 transition" type="submit">+</button>
+            </form>
+        </section>
+
+        <!-- Action Buttons Section -->
+        <section class="flex pt-4 justify-between items-center">
+            <button class="border-hidden rounded p-2 px-4 bg-slate-800 text-blue-100 font-semibold hover:bg-slate-900 transition" onclick="setFilter('all')" id="filter-btn">Filter</button>
+            <button class="border-hidden rounded p-2 px-4 bg-indigo-600 font-semibold hover:bg-indigo-900 transition" onclick="deleteAllTodos()" id="deleteAll-btn">Delete All</button>
+        </section>
+        
+        <!-- Todo List Table -->
+        <section class="pt-2 rounded-xl overflow-auto" class="" id="todo-list">
+
+            <div class=" text-center rounded-t-xl grid grid-cols-4 bg-slate-900 text-slate-300 font-semibold p-3" id="todo-header">
+                <span >Task</span>
+                <span >Due Date</span>
+                <span >Status</span>
+                <span >Actions</span>
+                <span ></span>
+            </div>
+
+            <div class="bg-slate-800 pt-3 p-4 text-center text-slate-400" id="todo-body">
+            <p>No task found</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="js\script.js"></script>
+</body>
+
+</html>
